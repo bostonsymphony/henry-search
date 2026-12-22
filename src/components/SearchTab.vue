@@ -352,12 +352,12 @@ const formatRefinement = (refinement) => {
         'creators.role': 'Creator Role'
     }
     if (refinement.attribute == 'performance_date' || refinement.attribute == 'last_performance_date') {
-        return 'Date: ' + refinement.label[0] + ' ' + formatDate(refinement.value) + ' ×'
+        return 'Date: ' + refinement.label[0] + ' ' + formatDate(refinement.value)
     }
     if (attributeMap[refinement.attribute]) {
-        return attributeMap[refinement.attribute] + ': ' + refinement.value + ' <span="activeFilters__removeIcon">×</span>'
+        return attributeMap[refinement.attribute] + ': ' + refinement.value
     } else {
-        return refinement.attribute + ': ' + refinement.value + ' ×'
+        return refinement.attribute + ': ' + refinement.value
     }
     
 }
@@ -896,9 +896,9 @@ const copyUrl = () => {
                                             <a
                                                 :href="createURL(refinement)"
                                                 @click.prevent="item.refine(refinement)"
-                                                v-html="formatRefinement(refinement)"
                                                 class="activeFilters__remove"
-                                            ></a>
+                                            >
+                                            {{ formatRefinement(refinement) }} <span class="activeFilters__removeIcon">×</span></a>
                                             </li>
                                         </template>
                                     </ul>
